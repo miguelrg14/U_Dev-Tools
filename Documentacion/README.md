@@ -1,0 +1,24 @@
+# Documentación · Dev Tools
+
+Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho distinto y qué queda por hacer.
+
+## Método de trabajo
+
+1. Ver el vídeo o leer el artículo de referencia.
+2. Leer el código original **solo como referencia** (los repos de Sebastian Lague están migrados en
+   `Sebastian-Lague_Studies/My project/Assets/SebastianLague/Rxx_*`).
+3. Cerrar el original y escribir la demo desde cero en este repo: núcleo en C# puro (`Scripts/Core`), un
+   MonoBehaviour con `[DemoScene("Nombre")]` y tests EditMode que **midan** algo.
+4. Añadir algo que el original no tenga y contarlo en el README.
+5. Registrar la demo en `_Menu/Scripts/DemoCatalog.cs` y ejecutar **Lab → Rebuild scenes and build settings**.
+
+## Hoja de ruta
+
+| # | Demo | Referencia | Qué aporto yo |
+|---|------|------------|---------------|
+| 01 | Visual Debug | Lague, *Visual-Debug* (`R46`), su librería de dibujo en *Smoke-Simulation* (`R35`) | API de una línea que funciona en builds |
+| 02 | Gráficos vectoriales | Lague, *Rendering Text* | SDF y texto nítido a cualquier zoom |
+| 03 | C# en runtime | Lague, *Runtime-CSharp-Test* (`R33`) | Consola con variables vivas |
+| 04 | Visualizador de audio | Lague, *Audio-Experiments* (`R02`) | FFT propia y detección de beats |
+| 05 | Herramientas de captura | Lague, *VidTools* (`R45`) | GIF y turntables para los README |
+| 06 | Calendario | Lague, *Calendar* (`R04`) | Widget reutilizable en UI Toolkit |
