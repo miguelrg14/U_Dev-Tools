@@ -20,7 +20,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 02 ✅ | Gráficos vectoriales | Lague, *Rendering Text* | Lector TrueType propio, atlas SDF con distancia exacta a cuádricas, comparado con cobertura |
 | 03 ✅ | C# en runtime | Lague, *Runtime-CSharp-Test* (`R33`) | Subconjunto de C# a árboles de expresiones, recompilado al teclear, consola y variables vivas |
 | 04 ✅ | Visualizador de audio | Lague, *Audio-Experiments* (`R02`) | FFT propia y detección de beats medida contra una pista sintetizada con los bombos conocidos |
-| 05 | Herramientas de captura | Lague, *VidTools* (`R45`) | GIF y turntables para los README |
+| 05 ✅ | Herramientas de captura | Lague, *VidTools* (`R45`) | Codificador GIF propio, reloj fijo por frame, easings y órbita por keyframes: la demo graba el GIF de su README |
 | 06 | Calendario | Lague, *Calendar* (`R04`) | Widget reutilizable en UI Toolkit |
 
 ## Demos
@@ -29,3 +29,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [02 · Gráficos vectoriales](02_VectorGraphics.md)
 - [03 · C# en runtime](03_RuntimeCSharp.md)
 - [04 · Visualizador de audio](04_AudioVisualiser.md)
+- [05 · Herramientas de captura](05_CaptureTools.md)

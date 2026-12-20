@@ -76,8 +76,13 @@ namespace DevTools.Menu
                 "Sebastian Lague, \"Audio Experiments\""),
 
             new DemoInfo("05", "Capture Tools", "Frame Capture · GIF", Media,
-                "Record frames, GIFs and turntables of a scene for READMEs and videos.",
-                null, null, null, "Sebastian Lague, \"VidTools\""),
+                "Records a seamless looping GIF of a turntable scene with the project's own encoder: median-cut palette refined by k-means, Floyd–Steinberg dithering and LZW. The animation runs on a frame-locked clock while recording, frames are rendered at twice the size and averaged, read back from the GPU without stalling, encoded off the main thread, then read back from the file and played here.",
+                "CT_CaptureTools",
+                new[] { "Right drag: orbit (with the keyframed orbit off)", "Middle drag: pan", "Wheel: zoom", "Panel: size, frame rate, colours, dithering, supersampling, record" },
+                "Each block bobs with a different ease and comes back to rest within the loop, and the camera ends where it " +
+                "started a full turn later, so the GIF loops without a seam. Try 16 colours with and without dithering: " +
+                "bands become fine grain.",
+                "Sebastian Lague, \"VidTools\""),
 
             new DemoInfo("06", "Calendar Widget", "UI Toolkit · Dates", Media,
                 "A calendar and date picker, with events, for in-game and editor UI.",
