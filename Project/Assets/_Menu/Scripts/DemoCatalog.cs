@@ -47,8 +47,14 @@ namespace DevTools.Menu
                 "Sebastian Lague, \"Visual Debug\" and his drawing library in \"Smoke Simulation\""),
 
             new DemoInfo("02", "Vector Graphics", "Anti-aliased Shapes · Text", Debugging,
-                "Lines, curves and text drawn with signed distance functions, crisp at any zoom.",
-                null, null, null, "Sebastian Lague, \"Coding Adventure: Rendering Text\""),
+                "A TrueType font read straight from its bytes: outlines of lines and quadratic curves, composite glyphs, the character map. Its glyphs are baked into a signed distance field atlas and drawn as text that stays sharp at any zoom, next to the same atlas read as plain coverage.",
+                "VG_VectorGraphics",
+                new[] { "Wheel: zoom  ·  middle drag: pan  ·  Shift+R: reset view",
+                        "Type a character in the panel to see its outline" },
+                "Zoom far into the small text: the distance field keeps a one-pixel edge, coverage turns into blurry blobs. " +
+                "On the big glyph, white dots start segments and orange dots are curve control points. Weight and outline " +
+                "only move the threshold the shader cuts the field at.",
+                "Sebastian Lague, \"Coding Adventure: Rendering Text\""),
 
             new DemoInfo("03", "Runtime C#", "Scripting at Runtime", Runtime,
                 "Write and run C# snippets while the game is running, with a console and live variables.",

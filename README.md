@@ -13,7 +13,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | # | Technique | Demo | Status |
 |---|-----------|------|--------|
 | 01 | Immediate-mode drawing · recorded steps | Visual debug | ✅ |
-| 02 | SDF shapes and text | Vector graphics | Planned |
+| 02 | TrueType parsing · distance-field text | Vector graphics | ✅ |
 | 03 | Scripting at runtime | Runtime C# | Planned |
 | 04 | FFT · spectrum | Audio visualiser | Planned |
 | 05 | Frame capture · GIF | Capture tools | Planned |
@@ -26,10 +26,13 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | **01 · Visual debug: live** | **01 · Visual debug: recorded** |
 |---|---|
 | ![Agents in a box with velocity arrows, fading trails, and the selected one with its perception circle, lines to its neighbours and a label](docs/media/01_visual_debug.png) | ![A convex hull half built: points, the finished lower chain faded green, the upper chain in blue and a popped turn in red](docs/media/01_visual_debug_replay.png) |
+| **02 · Vector graphics** | **02 · The same atlas zoomed: distance field, then coverage** |
+| ![The outline of a large g with its on-curve and control points, next to a paragraph at three sizes and a big Aa](docs/media/02_vector_graphics.png) | ![Small text zoomed many times: sharp edges from the distance field](docs/media/02_vector_graphics_sdf_zoom.png) ![The same text from plain coverage: soft, blocky edges](docs/media/02_vector_graphics_coverage_zoom.png) |
 
 ## Highlights
 
 - **Visual debug (01).** `Draw.Line`, `Arrow`, `Point`, `Circle`, `Rect` and `Text`, callable in one line from any script, drawn in the game and in builds rather than only in the Scene view. A shape lasts one frame or a given number of seconds. One-frame shapes expire by frame number, so they still clear while the game is paused, and timed ones by unscaled time. Commands are structs in a list compacted in place: 60 frames of 10 000 lines allocate 0 bytes (measured in a test). A renderer creates itself when a scene loads, clears expired shapes before any other Update, and builds one mesh after every LateUpdate. The same calls can record instead: an algorithm marks its steps with `Draw.Step`, and shapes marked to persist stay, faded, in later steps. The demo records a monotone-chain convex hull: 28 points give 102 steps. Recordings save to a small binary file and load back exactly. The hull is checked against a brute-force hull on 100 random sets.
+- **Vector graphics (02).** A TrueType reader written from the format: the table directory, `head`, `maxp`, `hhea`, `hmtx`, `loca`, the character map (formats 4 and 12) and `glyf` outlines, both simple (flags, delta-coded coordinates, implied on-curve points between two control points) and composite (offsets and 2 × 2 transforms). Every glyph is baked into an atlas twice: as a signed distance field, with the exact distance to each quadratic from the real roots of a cubic and the sign from scanline winding, and as 4 × 4 supersampled coverage. The shader cuts the field with a smoothstep one screen pixel wide, so text stays sharp however far you zoom; weight and outline just move the cut. Zoomed eight times at 24 px/em, the field gets 864 samples wrong against the true outline and coverage 1548. The exact area of an outline (shoelace plus two thirds of each curve's control triangle) matches its scanline fill to 0.2 %. The font is Inter, under the SIL Open Font License.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `DevTools.Shared`, and keeps its logic under `Scripts/Core` so the EditMode tests run it without a scene.
 
 ## Tests
@@ -37,6 +40,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | Assembly | What it checks |
 |----------|----------------|
 | `DevTools.VisualDebug.Tests` | A one-frame shape survives a second pass in its frame and goes the next frame even with time stopped; a timed shape lasts its duration; 60 frames of 10 000 lines allocate nothing; a recording keeps each step, goes live again once stopped, and shows persisted shapes faded in later steps only; a recording saves and loads back equal, and a wrong file is refused; the hull equals a brute-force hull on 100 random sets, runs counter-clockwise without collinear points, and pops at most once per point and chain; arrow heads scale with short arrows and stop growing on long ones |
+| `DevTools.VectorGraphics.Tests` | The font's metrics and character map read sensibly (all printable ASCII mapped, an o has two contours, a B three); every contour of 101 glyphs, accented composites included, closes and matches the bounds stored in its header; distance to a curve is never more than to 20 000 samples on it and at most 1e-3 less; the scanline-filled area of seven glyphs matches the exact area to 0.2 % and a hole counts against it; the distance field agrees with coverage except on edge pixels and changes by at most one pixel per pixel; zoomed ×8 the field misses fewer samples of the true outline than coverage; text advances glyph by glyph and line by line |
 
 ## How to run
 
@@ -58,6 +62,7 @@ Project/                        Unity project
   Assets/
     _Menu/                      Main menu, demo catalog, help panel, navigation and editor setup
     01_VisualDebug/             One-line debug drawing for builds, and recordings of algorithms to step through
+    02_VectorGraphics/          TrueType reader, distance-field atlas and text shader
     _Shared/                    Code reused by every demo: skin, settings panel, charts, shape drawing, cameras, input
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
@@ -66,5 +71,6 @@ docs/media/                     Screenshots for this README
 ## References
 
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
+- [Inter](https://github.com/rsms/inter) by Rasmus Andersson, the font read by demo 02, under the SIL Open Font License 1.1 (`Project/Assets/02_VectorGraphics/Fonts/Inter-LICENSE.txt`).
 
-All code and assets: Miguel Rodríguez Gallego, [MIT License](LICENSE).
+All code and assets except the Inter font: Miguel Rodríguez Gallego, [MIT License](LICENSE).
