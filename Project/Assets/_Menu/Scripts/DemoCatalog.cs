@@ -85,8 +85,13 @@ namespace DevTools.Menu
                 "Sebastian Lague, \"VidTools\""),
 
             new DemoInfo("06", "Calendar Widget", "UI Toolkit · Dates", Media,
-                "A calendar and date picker, with events, for in-game and editor UI.",
-                null, null, null, "Sebastian Lague, \"Calendar\""),
+                "A month calendar built as a UI Toolkit element, so the same widget works in game UI and in editor windows (Window > Dev Tools > Calendar). The date maths is written from scratch: days counted from 1970 through 400-year eras, ISO week numbers, Easter by the computus, events repeating by iCalendar-style rules, and range selection by mouse and keyboard.",
+                "CW_CalendarWidget",
+                new[] { "Click a day, then another: select a range", "Shift-click: move the nearer end", "Arrows, Page Up/Down, Home/End: move; Enter: pick; T: today; Esc: clear", "Panel: language, week numbers, agenda, add events" },
+                "Switch the language: names change, and EN-US starts the week on Sunday. The 31st-of-the-month backup " +
+                "skips short months, the board meets on the last Thursday, the leap-day birthday only shows in leap " +
+                "years, and Easter moves the holidays every year. Working days leave out weekends and holidays.",
+                "Sebastian Lague, \"Calendar\""),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
