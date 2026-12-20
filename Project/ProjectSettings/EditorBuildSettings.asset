@@ -8,5 +8,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Menu/Scenes/MainMenu.unity
     guid: 634ff7786976de04e8fac4785c377fcf
+  - enabled: 1
+    path: Assets/01_VisualDebug/Scenes/VD_VisualDebug.unity
+    guid: 1680f3f27873b1040a3d8081e4a3006a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

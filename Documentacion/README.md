@@ -16,9 +16,13 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 
 | # | Demo | Referencia | Qué aporto yo |
 |---|------|------------|---------------|
-| 01 | Visual Debug | Lague, *Visual-Debug* (`R46`), su librería de dibujo en *Smoke-Simulation* (`R35`) | API de una línea que funciona en builds |
+| 01 ✅ | Visual Debug | Lague, *Visual-Debug* (`R46`), su librería de dibujo en *Smoke-Simulation* (`R35`) | API de una línea que funciona en builds, sin basura por frame, grabación por pasos guardable |
 | 02 | Gráficos vectoriales | Lague, *Rendering Text* | SDF y texto nítido a cualquier zoom |
 | 03 | C# en runtime | Lague, *Runtime-CSharp-Test* (`R33`) | Consola con variables vivas |
 | 04 | Visualizador de audio | Lague, *Audio-Experiments* (`R02`) | FFT propia y detección de beats |
 | 05 | Herramientas de captura | Lague, *VidTools* (`R45`) | GIF y turntables para los README |
 | 06 | Calendario | Lague, *Calendar* (`R04`) | Widget reutilizable en UI Toolkit |
+
+## Demos
+
+- [01 · Visual Debug](01_VisualDebug.md)

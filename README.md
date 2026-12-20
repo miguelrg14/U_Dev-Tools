@@ -12,7 +12,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 
 | # | Technique | Demo | Status |
 |---|-----------|------|--------|
-| 01 | Immediate-mode drawing | Visual debug | Planned |
+| 01 | Immediate-mode drawing · recorded steps | Visual debug | ✅ |
 | 02 | SDF shapes and text | Vector graphics | Planned |
 | 03 | Scripting at runtime | Runtime C# | Planned |
 | 04 | FFT · spectrum | Audio visualiser | Planned |
@@ -20,6 +20,23 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 06 | UI Toolkit | Calendar widget | Planned |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
+
+## Screenshots
+
+| **01 · Visual debug: live** | **01 · Visual debug: recorded** |
+|---|---|
+| ![Agents in a box with velocity arrows, fading trails, and the selected one with its perception circle, lines to its neighbours and a label](docs/media/01_visual_debug.png) | ![A convex hull half built: points, the finished lower chain faded green, the upper chain in blue and a popped turn in red](docs/media/01_visual_debug_replay.png) |
+
+## Highlights
+
+- **Visual debug (01).** `Draw.Line`, `Arrow`, `Point`, `Circle`, `Rect` and `Text`, callable in one line from any script, drawn in the game and in builds rather than only in the Scene view. A shape lasts one frame or a given number of seconds. One-frame shapes expire by frame number, so they still clear while the game is paused, and timed ones by unscaled time. Commands are structs in a list compacted in place: 60 frames of 10 000 lines allocate 0 bytes (measured in a test). A renderer creates itself when a scene loads, clears expired shapes before any other Update, and builds one mesh after every LateUpdate. The same calls can record instead: an algorithm marks its steps with `Draw.Step`, and shapes marked to persist stay, faded, in later steps. The demo records a monotone-chain convex hull: 28 points give 102 steps. Recordings save to a small binary file and load back exactly. The hull is checked against a brute-force hull on 100 random sets.
+- **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `DevTools.Shared`, and keeps its logic under `Scripts/Core` so the EditMode tests run it without a scene.
+
+## Tests
+
+| Assembly | What it checks |
+|----------|----------------|
+| `DevTools.VisualDebug.Tests` | A one-frame shape survives a second pass in its frame and goes the next frame even with time stopped; a timed shape lasts its duration; 60 frames of 10 000 lines allocate nothing; a recording keeps each step, goes live again once stopped, and shows persisted shapes faded in later steps only; a recording saves and loads back equal, and a wrong file is refused; the hull equals a brute-force hull on 100 random sets, runs counter-clockwise without collinear points, and pops at most once per point and chain; arrow heads scale with short arrows and stop growing on long ones |
 
 ## How to run
 
@@ -40,6 +57,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 Project/                        Unity project
   Assets/
     _Menu/                      Main menu, demo catalog, help panel, navigation and editor setup
+    01_VisualDebug/             One-line debug drawing for builds, and recordings of algorithms to step through
     _Shared/                    Code reused by every demo: skin, settings panel, charts, shape drawing, cameras, input
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README

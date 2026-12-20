@@ -37,8 +37,14 @@ namespace DevTools.Menu
         public static readonly DemoInfo[] Demos =
         {
             new DemoInfo("01", "Visual Debug", "Immediate-Mode Drawing", Debugging,
-                "Draw points, arrows, shapes and text from any script in one line, in the game and in builds.",
-                null, null, null, "Sebastian Lague, \"Visual Debug\" and his drawing library in \"Smoke Simulation\""),
+                "Draw points, arrows, circles and text from any script in one line, in the game and in builds, for one frame or for a few seconds. The same calls can record an algorithm step by step to play back, scrub and save.",
+                "VD_VisualDebug",
+                new[] { "Tab: live gizmos / recorded algorithm  ·  click: select an agent",
+                        "Left / Right: step  ·  Space: play" },
+                "In Live, every arrow, line and label is one Draw call from the demo's Update; the trails are points with a " +
+                "1.5 s duration and fade on their own. In Recorded, step through a convex hull: yellow is the candidate, red " +
+                "the turn that gets popped, faded green the lower chain kept from earlier steps.",
+                "Sebastian Lague, \"Visual Debug\" and his drawing library in \"Smoke Simulation\""),
 
             new DemoInfo("02", "Vector Graphics", "Anti-aliased Shapes · Text", Debugging,
                 "Lines, curves and text drawn with signed distance functions, crisp at any zoom.",
