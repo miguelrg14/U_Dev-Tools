@@ -10,9 +10,12 @@ namespace DevTools.Shared
     /// </summary>
     public static class LabInput
     {
-        public static bool KeyDown(Key key) => Keyboard.current != null && Keyboard.current[key].wasPressedThisFrame;
+        /// <summary> True while an IMGUI text field has the keyboard: shortcuts then stay quiet </summary>
+        public static bool Typing => GUIUtility.keyboardControl != 0;
 
-        public static bool KeyHeld(Key key) => Keyboard.current != null && Keyboard.current[key].isPressed;
+        public static bool KeyDown(Key key) => !Typing && Keyboard.current != null && Keyboard.current[key].wasPressedThisFrame;
+
+        public static bool KeyHeld(Key key) => !Typing && Keyboard.current != null && Keyboard.current[key].isPressed;
 
         public static bool Shift => KeyHeld(Key.LeftShift) || KeyHeld(Key.RightShift);
 

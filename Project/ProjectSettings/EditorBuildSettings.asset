@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/02_VectorGraphics/Scenes/VG_VectorGraphics.unity
     guid: 1b4c6c6ba83bfb9428f13337531a48a4
+  - enabled: 1
+    path: Assets/03_RuntimeCSharp/Scenes/RC_RuntimeCSharp.unity
+    guid: 2264b12f586078d4faf5557de904d082
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

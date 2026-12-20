@@ -5,7 +5,7 @@ Escena `VG_VectorGraphics` · código en `Project/Assets/02_VectorGraphics`.
 ## Idea
 
 En *Coding Adventure: Rendering Text*, Lague lee un archivo TrueType a mano y dibuja sus curvas. Hago lo mismo
-desde cero: un lector propio del formato y texto con campo de distancias con signo (SDF), crisp con cualquier zoom.
+desde cero: un lector propio del formato y texto con campo de distancias con signo (SDF), nítido con cualquier zoom.
 Lo comparo, con números, con el mismo atlas guardado como cobertura normal.
 
 La fuente es Inter (licencia SIL OFL 1.1, texto en `Fonts/Inter-LICENSE.txt`), guardada como `.bytes` en

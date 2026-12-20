@@ -57,8 +57,14 @@ namespace DevTools.Menu
                 "Sebastian Lague, \"Coding Adventure: Rendering Text\""),
 
             new DemoInfo("03", "Runtime C#", "Scripting at Runtime", Runtime,
-                "Write and run C# snippets while the game is running, with a console and live variables.",
-                null, null, null, "Sebastian Lague, \"Runtime C# Test\""),
+                "A particle fountain whose rule is C# typed while the game runs. A small C# subset is parsed, type-checked and turned into a System.Linq.Expressions tree, which compiles to a delegate as fast as the same rule written in C#. A console runs single lines and every setting is a live variable.",
+                "RC_RuntimeCSharp",
+                new[] { "Type in the rule box: it recompiles on every key",
+                        "Console: type a line and press Enter  ·  presets on top" },
+                "Break the rule on purpose: the error shows its line and the particles keep the last rule that compiled. " +
+                "Write while (true) { } and the loop budget stops it instead of freezing the game. In the console try " +
+                "Gravity = new Vector2(3, -6) or Count = 5000 and watch the live variables change.",
+                "Sebastian Lague, \"Runtime C# Test\""),
 
             new DemoInfo("04", "Audio Visualiser", "FFT · Spectrum", Media,
                 "Microphone or music analysed into a spectrum and beats that drive visuals.",
