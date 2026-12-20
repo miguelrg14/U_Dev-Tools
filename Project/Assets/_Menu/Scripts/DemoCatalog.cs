@@ -67,8 +67,13 @@ namespace DevTools.Menu
                 "Sebastian Lague, \"Runtime C# Test\""),
 
             new DemoInfo("04", "Audio Visualiser", "FFT · Spectrum", Media,
-                "Microphone or music analysed into a spectrum and beats that drive visuals.",
-                null, null, null, "Sebastian Lague, \"Audio Experiments\""),
+                "A track synthesised in code, or the microphone, analysed with the project's own FFT: spectrum on a log frequency axis, scrolling spectrogram, and beats picked from the flux of the kick drum's band. Because the track is made here, every detected beat is checked against the kick that caused it.",
+                "AV_AudioVisualiser",
+                new[] { "Panel: source, track tempo, sensitivity, FFT size, window" },
+                "Watch the bottom graph: the orange flux jumps at every kick and the dot marks a beat when it clears the " +
+                "white threshold. The panel shows how far the last beat landed from its kick. Turn the window off and the " +
+                "spectrum smears; pick 4096 and the low notes separate but the spectrogram blurs in time.",
+                "Sebastian Lague, \"Audio Experiments\""),
 
             new DemoInfo("05", "Capture Tools", "Frame Capture · GIF", Media,
                 "Record frames, GIFs and turntables of a scene for READMEs and videos.",

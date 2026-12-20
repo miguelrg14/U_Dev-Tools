@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/03_RuntimeCSharp/Scenes/RC_RuntimeCSharp.unity
     guid: 2264b12f586078d4faf5557de904d082
+  - enabled: 1
+    path: Assets/04_AudioVisualiser/Scenes/AV_AudioVisualiser.unity
+    guid: 3c9a6c6201a313a4b89e8bbd8306ce22
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
