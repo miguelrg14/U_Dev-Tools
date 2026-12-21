@@ -227,7 +227,7 @@ namespace DevTools.CaptureTools
             int w = width, h = height;
             string folder = Path.Combine(Application.persistentDataPath, "Captures");
             string file = Path.Combine(folder, $"turntable_{DateTime.Now:yyyyMMdd_HHmmss}.gif");
-            encoding = Task.Run(() =>
+            encoding = Threads.Run(() =>
             {
                 var watch = System.Diagnostics.Stopwatch.StartNew();
                 var bytes = GifWriter.Encode(captured, w, h, options, p => progress = p, () => token.IsCancellationRequested);
@@ -245,7 +245,7 @@ namespace DevTools.CaptureTools
                 }
                 error /= captured.Length * ((captured[0].Length + 6) / 7);
                 return new Result { Bytes = bytes, Gif = gif, Milliseconds = ms, MeanError = error, Path = file };
-            }, token);
+            });
         }
 
         void BuildPreview(GifFile gif)
