@@ -173,7 +173,7 @@ namespace DevTools.RuntimeCSharp
         void Styles()
         {
             if (code != null && Mathf.Approximately(code.fontSize, Mathf.RoundToInt(14 * PanelGUI.Scale))) return;
-            var mono = Font.CreateDynamicFontFromOSFont(new[] { "Consolas", "Cascadia Mono", "Courier New" }, 13);
+            var mono = LabSkin.Monospace(13);
             code = new GUIStyle(GUI.skin.textArea) { font = mono, fontSize = Mathf.RoundToInt(14 * PanelGUI.Scale), wordWrap = false };
             code.normal.textColor = code.focused.textColor = new Color(0.88f, 0.92f, 1f);
             consoleLine = new GUIStyle(GUI.skin.label) { font = mono, fontSize = Mathf.RoundToInt(14 * PanelGUI.Scale), wordWrap = true };

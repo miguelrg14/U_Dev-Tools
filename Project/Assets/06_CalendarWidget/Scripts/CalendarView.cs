@@ -155,7 +155,11 @@ namespace DevTools.CalendarWidget
         static UnityEngine.TextCore.Text.FontAsset OwnFont()
         {
             if (font != null) return font;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var source = Resources.Load<Font>("WebFont-Inter"); // the built-in font has no arrows or dashes there
+#else
             var source = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+#endif
             if (source == null) return null;
             font = UnityEngine.TextCore.Text.FontAsset.CreateFontAsset(source, 42, 5, UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA, 1024, 1024);
             if (font == null) return null;
