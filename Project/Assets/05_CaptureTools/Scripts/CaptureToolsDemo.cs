@@ -84,8 +84,6 @@ namespace DevTools.CaptureTools
                 m.SetFloat("_Checker", checker);
                 return m;
             }
-            // Named here so that a web build does not strip it: primitives ask for it before the line below removes it
-            _ = typeof(CapsuleCollider);
             GameObject Make(PrimitiveType type, Transform parent, Vector3 position, Vector3 scale, Material material)
             {
                 var g = GameObject.CreatePrimitive(type);
