@@ -253,10 +253,20 @@ namespace DevTools.Timeline
             Mouse_();
         }
 
+        static readonly Dictionary<Color32, Texture2D> plain = new Dictionary<Color32, Texture2D>();
+
+        /// <summary> The colour goes in the texture and not in the tint: in linear space a tint is read one way on Windows and another on the web </summary>
         static void Fill(Rect r, Color c)
         {
             if (Event.current.type != EventType.Repaint || r.width <= 0f || r.height <= 0f) return;
-            var old = GUI.color; GUI.color = c; GUI.DrawTexture(r, Texture2D.whiteTexture); GUI.color = old;
+            Color32 key = new Color(c.r, c.g, c.b, 1f);
+            if (!plain.TryGetValue(key, out var texture) || texture == null)
+            {
+                texture = new Texture2D(1, 1, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave };
+                texture.SetPixel(0, 0, key); texture.Apply();
+                plain[key] = texture;
+            }
+            var old = GUI.color; GUI.color = new Color(1f, 1f, 1f, c.a); GUI.DrawTexture(r, texture); GUI.color = old;
         }
 
         void FilmOverlay()
@@ -375,7 +385,9 @@ namespace DevTools.Timeline
             GL.PopMatrix();
         }
 
-        static void Tri(float ax, float ay, float bx, float by, float cx, float cy, Color c) { GL.Color(QualitySettings.activeColorSpace == ColorSpace.Linear ? c.linear : c); GL.Vertex3(ax, ay, 0f); GL.Vertex3(bx, by, 0f); GL.Vertex3(cx, cy, 0f); }
+        // On the web what is drawn over the interface is encoded on its way to the screen; on Windows it is not
+        static Color Ink(Color c) => Application.platform == RuntimePlatform.WebGLPlayer ? c.linear : c;
+        static void Tri(float ax, float ay, float bx, float by, float cx, float cy, Color c) { GL.Color(Ink(c)); GL.Vertex3(ax, ay, 0f); GL.Vertex3(bx, by, 0f); GL.Vertex3(cx, cy, 0f); }
         static void Diamond(float x, float y, float r, Color c) { Tri(x - r, y, x, y - r, x + r, y, c); Tri(x - r, y, x + r, y, x, y + r, c); }
         static void Line(float ax, float ay, float bx, float by, float w, Color c)
         {
