@@ -127,6 +127,13 @@ namespace DevTools.Menu
                 "Keep painting the same spot and the count stops growing once it is full. Raise a kind's spacing and new " +
                 "paint keeps the wider gap; the red ground follows the rules as the sliders move.",
                 "Bridson, \"Fast Poisson disk sampling\" (2007); level art scatter tools in Unity and Unreal"),
+            new DemoInfo("11", "Entity Component System", "Archetypes · Data-Oriented Design", Runtime,
+                "An entity component system written from scratch. Entities are numbers; their data lives in 16 KB chunks, one array for each kind of component, grouped by exactly which kinds they have. Up to a million sparks catch fire from each other, and being on fire is a component they gain and lose.",
+                "EC_Ecs",
+                new[] { "Left drag: set fire  ·  Right drag: protect", "Space: pause  ·  R: start again", "Panel: how many sparks, how fire spreads, and the race against plain objects" },
+                "Watch the bars under the picture while fire spreads: each is a chunk of memory, and blue ones turn into orange and purple as sparks change archetype. " +
+                "Only the last of each colour is ever part empty. Then press Move in four ways: the same sum over the same number of things, kept as objects or as components.",
+                "Unity Entities, Bevy and flecs; Mike Acton, \"Data-Oriented Design and C++\" (CppCon 2014)"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

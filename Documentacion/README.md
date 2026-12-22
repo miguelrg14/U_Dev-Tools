@@ -26,6 +26,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 08 | Validador de assets | `AssetPostprocessor` y Project Auditor de Unity; convenciones de nombres de estudio | Reglas con arreglo sobre datos, un proyecto de ejemplo con fallos apuntados, la misma herramienta en el editor y una prueba sobre este repo |
 | 09 | Editor de grafos | Shader Graph de Unity; nodos de Blender; Quilez (ruido) | Tipos con nodos genéricos comprobados en todo el grafo, sin ciclos, deshacer, compilado a un programa plano |
 | 10 | Pincel de nivel | Bridson 2007 (Poisson); herramientas de scatter de Unity y Unreal | Reglas por tipo con el porqué de cada rechazo, terreno en rojo donde no se puede, trazos con deshacer |
+| 11 | Entity component system | Unity Entities; flecs; Acton (2014) | Escrito desde cero, mismo resultado con uno o varios núcleos, memoria a la vista, carrera contra objetos |
 
 ## Demos
 
@@ -39,3 +40,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [08 · Validador de assets](08_AssetValidator.md)
 - [09 · Editor de grafos](09_GraphEditor.md)
 - [10 · Pincel de nivel](10_LevelBrush.md)
+- [11 · Entity component system](11_Ecs.md)

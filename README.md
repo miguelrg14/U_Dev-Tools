@@ -22,6 +22,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 08 | Content rules with fixes · reachability · GUID references | Asset validator |
 | 09 | Typed node graph · compiled evaluation · undo | Graph editor |
 | 10 | Poisson disc placement · rules per kind · undoable strokes | Level brush |
+| 11 | Archetypes · chunks · deferred changes across cores | Entity component system |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -42,6 +43,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A made-up project laid out by folder with its references, assets marked by the rules they break, and the list of issues in the panel](docs/media/08_asset_validator.png) | ![A node graph making a marble texture: coordinates, noise, mix, sine, two colours and a gradient, each node with its preview, and the output in the panel](docs/media/09_graph_editor.png) |
 | **10 · Level brush** | |
 | ![A terrain dressed with trees, rocks and bushes, the slopes and heights where trees may not go tinted red, and the brush rules in the panel](docs/media/10_level_brush.png) | |
+| **11 · Entity component system** | **11 · A million entities** |
+| ![A hundred thousand sparks with two rings of fire spreading, and a bar for each chunk of memory in the colour of its archetype](docs/media/11_ecs.png) | ![The same with a million sparks and 1,628 chunks; the panel shows 78 ms with shuffled objects against 1.7 ms with components on every core](docs/media/11_ecs_million.png) |
 
 ## Highlights
 
@@ -60,6 +63,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Graph editor (09).** A node editor that makes textures, written from scratch. Ports are typed: a colour never flows into a number, and Add, Multiply and Mix give a colour only when one comes in, so a connection is checked by trying it and checking the whole graph, since one colour can reach a number two nodes on. A wire that would close a loop is refused, with the reason shown. Every change can be undone: the graph is saved as text before each edit, and a slider drag counts as one. After each change the graph is compiled for each node into a flat program of register steps, in depth-first order and without the nodes that do not feed it; it fills a 256 × 256 texture 15 to 27 times faster than walking the graph, enough to redraw every node's preview each frame while a slider moves. A test that checked the evaluation order found my own preset had a refused connection, which is where the generic nodes came from.
 
 - **Level brush (10).** A brush for dressing levels: paint trees, rocks and bushes on a terrain, each kind with its spacing, steepest slope, height range, scale and whether it leans with the ground. Each dab throws darts in the brush and keeps those that pass the rules and stand far enough from everything (Poisson disc sampling by rejection, neighbours through a spatial hash), so painting one spot again fills the gaps and then stops: 46, 55, 60… 69 bushes after 30 dabs, under the hexagonal packing limit. The panel says why the last dab's darts were turned down, and the ground turns red where the chosen kind may not go. Strokes undo and redo. The brush follows the mouse with a ray marched over the heightfield and refined by bisection; a test caught it passing through thin ridges between steps. Instancing showed nothing in the build, because no material kept the instanced shader variant, so each kind is merged into one mesh when it changes. With 1,500 things placed, a dab takes 0.7 ms.
+- **Entity component system (11).** Written from scratch. An entity is a number; its components live in 16 KB chunks, one array for each kind, grouped by exactly which kinds they have. Gaining or losing one moves the entity to another archetype, and the last one there fills the hole, so there are never gaps. A query is settled once for each archetype, never for each entity, and its chunks go to every core with nothing to lock. Changes made meanwhile are written down for each chunk and played in order, so one core and twelve give the same result, bit for bit. Moving a million things takes 78 ms as shuffled objects, 9.2 ms as components and 1.7 ms on every core. Changing archetype is not free: about 14,000 changes cost 11 ms in one frame, and the page says when not to. Sparks that set fire to each other show it, with the memory drawn under them.
 
 ## Tests
 
@@ -75,6 +79,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `DevTools.AssetValidator.Tests` | The clean project passes every rule; the validator finds exactly the seeded problems for 20 seeds; fixing all leaves only what needs a person and a second pass fixes nothing; fixes keep everything in use and break no reference; duplicates are merged into the original; names are suggested and a rename never takes another path; texture memory follows the import settings; reachability matches a fixed point; 5,000 assets are checked in under a second. In the editor: this project's content has no missing references, every build scene is found, and a material's textures are its references |
 | `DevTools.GraphEditor.Tests` | Connections are refused for the same node, a loop, a wrong type or a missing port, also when a colour would reach a number through a generic node; an input takes one edge; 400 random connections never make a loop and stay well typed; the order puts each node after its inputs and leaves dead nodes out; the compiled program matches walking the graph on every node of every preset; nodes compute what they say; noise stays in range and has no jumps; saving and loading gives the same graph; 40 random edits undo and redo through the same states; the compiled preview is over 3 times faster |
 | `DevTools.LevelBrush.Tests` | The ground is read between samples and its normals lean the right way; a ray stops on the ground and never passes under it; after 300 random strokes no two things stand closer than allowed (checked against every pair); everything follows its kind's rules and stands on the ground; painting one spot fills and then stops, under the packing limit; erasing takes exactly what is inside the brush, of all kinds or one; 25 strokes undo and redo through the same states; the same strokes give the same level; the spatial hash finds what a brute force search finds; a dab is under 30 ms on a crowded level |
+| `DevTools.Ecs.Tests` | 60,000 random changes agree with a model made of dictionaries, with every chunk full but the last; a dead entity is not mistaken for its heir; queries know archetypes that came later; moving entities while walking them is refused and commands do it after; one core and all give the same sparks, bit for bit; the number of sparks holds; objects and components end in the same place; a step allocates nothing for each spark |
 
 ## How to run
 
@@ -105,6 +110,7 @@ Project/                        Unity project
     08_AssetValidator/           Rules and fixes over plain data, a made-up project with known problems, project scanner and editor window
     09_GraphEditor/             Typed graph without loops, undo, compiled programs, value noise, the node editor
     10_LevelBrush/              Heightfield and raycast, Poisson disc placement with rules, undoable strokes, merged meshes
+    11_Ecs/                     Archetypes, chunks, queries, deferred commands, a race against plain objects
     _Shared/                    Code reused by every demo: skin, settings panel, charts, shape drawing, cameras, input
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README

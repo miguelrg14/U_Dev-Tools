@@ -1,0 +1,25 @@
+{
+    "name": "DevTools.Ecs.Tests",
+    "rootNamespace": "DevTools.Ecs.Tests",
+    "references": [
+        "DevTools.Shared",
+        "DevTools.Ecs",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
