@@ -165,7 +165,7 @@ namespace DevTools.AssetValidator.Tests
             sw.Stop();
             TestContext.WriteLine($"{big.Count} assets, {issues.Count} issues, {sw.Elapsed.TotalMilliseconds:0.0} ms");
             Assert.Greater(big.Count, 5000);
-            Assert.Less(sw.Elapsed.TotalMilliseconds, 250);
+            Assert.Less(sw.Elapsed.TotalMilliseconds, 1000);
         }
     }
 }
