@@ -16,12 +16,12 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 
 | # | Demo | Referencia | Qué aporto yo |
 |---|------|------------|---------------|
-| 01 ✅ | Visual Debug | Lague, *Visual-Debug* (`R46`), su librería de dibujo en *Smoke-Simulation* (`R35`) | API de una línea que funciona en builds, sin basura por frame, grabación por pasos guardable |
-| 02 ✅ | Gráficos vectoriales | Lague, *Rendering Text* | Lector TrueType propio, atlas SDF con distancia exacta a cuádricas, comparado con cobertura |
-| 03 ✅ | C# en runtime | Lague, *Runtime-CSharp-Test* (`R33`) | Subconjunto de C# a árboles de expresiones, recompilado al teclear, consola y variables vivas |
-| 04 ✅ | Visualizador de audio | Lague, *Audio-Experiments* (`R02`) | FFT propia y detección de beats medida contra una pista sintetizada con los bombos conocidos |
-| 05 ✅ | Herramientas de captura | Lague, *VidTools* (`R45`) | Codificador GIF propio, reloj fijo por frame, easings y órbita por keyframes: la demo graba el GIF de su README |
-| 06 ✅ | Calendario | Lague, *Calendar* (`R04`) | Widget reutilizable en UI Toolkit con aritmética de fechas propia y eventos recurrentes |
+| 01 | Visual Debug | Lague, *Visual-Debug* (`R46`), su librería de dibujo en *Smoke-Simulation* (`R35`) | API de una línea que funciona en builds, sin basura por frame, grabación por pasos guardable |
+| 02 | Gráficos vectoriales | Lague, *Rendering Text* | Lector TrueType propio, atlas SDF con distancia exacta a cuádricas, comparado con cobertura |
+| 03 | C# en runtime | Lague, *Runtime-CSharp-Test* (`R33`) | Subconjunto de C# a árboles de expresiones, recompilado al teclear, consola y variables vivas |
+| 04 | Visualizador de audio | Lague, *Audio-Experiments* (`R02`) | FFT propia y detección de beats medida contra una pista sintetizada con los bombos conocidos |
+| 05 | Herramientas de captura | Lague, *VidTools* (`R45`) | Codificador GIF propio, reloj fijo por frame, easings y órbita por keyframes: la demo graba el GIF de su README |
+| 06 | Calendario | Lague, *Calendar* (`R04`) | Widget reutilizable en UI Toolkit con aritmética de fechas propia y eventos recurrentes |
 
 ## Demos
 

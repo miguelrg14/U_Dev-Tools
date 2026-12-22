@@ -10,14 +10,14 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 
 ## Demos
 
-| # | Technique | Demo | Status |
-|---|-----------|------|--------|
-| 01 | Immediate-mode drawing · recorded steps | Visual debug | ✅ |
-| 02 | TrueType parsing · distance-field text | Vector graphics | ✅ |
-| 03 | C# subset compiled to expression trees · console | Runtime C# | ✅ |
-| 04 | Own FFT · spectrum · onset and tempo detection | Audio visualiser | ✅ |
-| 05 | Frame-locked capture · own GIF encoder · easing and keyframed orbits | Capture tools | ✅ |
-| 06 | UI Toolkit element · own date maths · recurring events | Calendar widget | ✅ |
+| # | Technique | Demo |
+|---|-----------|------|
+| 01 | Immediate-mode drawing · recorded steps | Visual debug |
+| 02 | TrueType parsing · distance-field text | Vector graphics |
+| 03 | C# subset compiled to expression trees · console | Runtime C# |
+| 04 | Own FFT · spectrum · onset and tempo detection | Audio visualiser |
+| 05 | Frame-locked capture · own GIF encoder · easing and keyframed orbits | Capture tools |
+| 06 | UI Toolkit element · own date maths · recurring events | Calendar widget |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
