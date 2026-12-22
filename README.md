@@ -4,7 +4,7 @@
 [![Unity 6000.7.0f1](https://img.shields.io/badge/Unity-6000.7.0f1-black?logo=unity)](https://unity.com/releases/editor/archive)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Tools for building, debugging and presenting Unity projects, written from scratch (C#, URP): immediate-mode debug drawing, vector graphics, runtime C#, an audio visualiser, capture tools, UI widgets and an in-game profiler. All in one project, all started from one menu.
+Tools for building, debugging and presenting Unity projects, written from scratch (C#, URP): immediate-mode debug drawing, vector graphics, runtime C#, an audio visualiser, capture tools, UI widgets, an in-game profiler and an asset validator. All in one project, all started from one menu.
 
 Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague's Coding Adventures. I write it again from zero with my own architecture, tests and measurements, and add something the original does not have.
 
@@ -19,6 +19,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 05 | Frame-locked capture · own GIF encoder · easing and keyframed orbits | Capture tools |
 | 06 | UI Toolkit element · own date maths · recurring events | Calendar widget |
 | 07 | Nested timing without allocation · frame budget · spikes | Frame profiler |
+| 08 | Content rules with fixes · reachability · GUID references | Asset validator |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -35,6 +36,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![The turntable scene with the record panel, and the GIF it wrote read back and playing inside the panel, its palette below](docs/media/05_capture_tools.png) | ![A looping turntable GIF: blocks bobbing with six different eases while the camera circles a small sculpture](docs/media/05_turntable.gif) |
 | **06 · Calendar widget** | **07 · Frame profiler** |
 | ![March 2027 with the Easter holidays marked, event dots from recurring rules, a selected range and the agenda below](docs/media/06_calendar_widget.png) | ![A town of walkers next to a graph of 300 frames split by system, with the 60 and 30 fps lines, spikes marked, and the tree of the last frame in the panel](docs/media/07_frame_profiler.png) |
+| **08 · Asset validator** | |
+| ![A made-up project laid out by folder with its references, assets marked by the rules they break, and the list of issues in the panel](docs/media/08_asset_validator.png) | |
 
 ## Highlights
 
@@ -48,6 +51,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 
 - **Frame profiler (07).** An in-game profiler written from scratch, so it also works in a WebGL build. Named, nested sections are timed with `Stopwatch` timestamps into reused arrays, so measuring allocates nothing (10,000 sections, 0 bytes). Each frame becomes a bar split by system against the 60 and 30 fps lines; percentiles, the 1 % low and spikes (over twice the median of the frames before) are computed from a ring of 300 frames, and a spike is held so its tree can be read later: calls, total and self time, and memory. Mono's per-thread allocation counter always reads 0, so allocation is measured as heap growth. A town of walkers gives it something to measure, each system with a cheap and a costly way. Its tests found a real bug: the grid counting sort put each walker into the next cell's slot, and only comparing it against every pair showed it. Saving 1,500 walkers by adding strings takes 886 ms against 15 ms with one reused builder.
 
+- **Asset validator (08).** Rules that keep content in shape, each able to fix what it finds: missing references, duplicates (references moved to the original, the copy deleted), naming (renamed without taking another path), powers of two, texture budgets by folder, Read/Write, audio streaming, triangle budgets, and assets no scene in the build reaches. The core works on plain data with references by GUID, filled from the AssetDatabase in the editor (Window > Dev Tools > Asset Validator) or from a made-up project in the demo. That project is generated clean, then given known problems, and the tests check the validator finds exactly those for 20 seeds, no more and no fewer. Fixing everything cuts texture memory from 190 to 86 MB and leaves only what needs a person; 5,150 assets are checked in 17 ms. Run on this repository by an editor test, it found 11 dead references in the assets the URP template created, scripts and shaders URP no longer ships, which Unity skips silently. Scenes, prefabs and materials are read as YAML for every GUID, because the AssetDatabase only lists dependencies that exist.
+
 ## Tests
 
 | Assembly | What it checks |
@@ -59,6 +64,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `DevTools.CaptureTools.Tests` | LZW round-trips 2-, 4- and 8-bit data through many dictionary resets and packs runs tenfold; a five-colour animation comes back pixel for pixel with its delays and loop count; palette error falls from 8 to 256 colours; dithering keeps local averages three times closer; eases start and end in place, in-out ones are symmetric, out-back overshoots by 10 %; the orbit passes through its keys with continuous speed and loops a full turn on; downsampling averages blocks and flips rows; 30 frames of 400×250 encode in under 3 s |
 | `DevTools.CalendarWidget.Tests` | Day numbers, weekdays and ISO weeks match the system calendar for eight centuries; leap years and month arithmetic; nth weekdays; Easter matches published dates and is always a Sunday from 22 March to 25 April; 400 random recurrence rules match a day-by-day check; rules described in words; range selection; month grids of six weeks; working days skip weekends and holidays |
 | `DevTools.FrameProfiler.Tests` | Nested sections make a tree with calls, total and self times; an unclosed section is closed and counted; the history keeps the last frames in order; percentiles and the 1 % low; a spike stands out from the frames before it and only that frame; measuring allocates nothing once warm, and sees who allocates; the real clock measures 3 ms; the town's cheap ways allocate nothing and its costly ones do; the grid pushes walkers exactly as testing every pair; both saves write the same text and the builder is over 4 times faster; paths go around walls in unit steps |
+| `DevTools.AssetValidator.Tests` | The clean project passes every rule; the validator finds exactly the seeded problems for 20 seeds; fixing all leaves only what needs a person and a second pass fixes nothing; fixes keep everything in use and break no reference; duplicates are merged into the original; names are suggested and a rename never takes another path; texture memory follows the import settings; reachability matches a fixed point; 5,000 assets are checked in under 250 ms. In the editor: this project's content has no missing references, every build scene is found, and a material's textures are its references |
 
 ## How to run
 
@@ -86,6 +92,7 @@ Project/                        Unity project
     05_CaptureTools/            GIF encoder and decoder, palette, dithering, easing, keyframed orbit, recorder
     06_CalendarWidget/          Date maths, recurrence rules, range selection, UI Toolkit calendar, editor window
     07_FrameProfiler/            Recorder (nested timing, history, percentiles, spikes, trees), a town to measure, graph and tree
+    08_AssetValidator/           Rules and fixes over plain data, a made-up project with known problems, project scanner and editor window
     _Shared/                    Code reused by every demo: skin, settings panel, charts, shape drawing, cameras, input
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README

@@ -23,6 +23,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 05 | Herramientas de captura | Lague, *VidTools* (`R45`) | Codificador GIF propio, reloj fijo por frame, easings y órbita por keyframes: la demo graba el GIF de su README |
 | 06 | Calendario | Lague, *Calendar* (`R04`) | Widget reutilizable en UI Toolkit con aritmética de fechas propia y eventos recurrentes |
 | 07 | Perfilador de fotogramas | Profiler de Unity; Tracy (Taudul); Muratori, *Handmade Hero* | Secciones anidadas sin asignar memoria, presupuesto por fotograma, picos retenidos con su árbol, un pueblo con una forma barata y una cara de cada sistema |
+| 08 | Validador de assets | `AssetPostprocessor` y Project Auditor de Unity; convenciones de nombres de estudio | Reglas con arreglo sobre datos, un proyecto de ejemplo con fallos apuntados, la misma herramienta en el editor y una prueba sobre este repo |
 
 ## Demos
 
@@ -33,3 +34,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [05 · Herramientas de captura](05_CaptureTools.md)
 - [06 · Calendario](06_CalendarWidget.md)
 - [07 · Perfilador de fotogramas](07_FrameProfiler.md)
+- [08 · Validador de assets](08_AssetValidator.md)

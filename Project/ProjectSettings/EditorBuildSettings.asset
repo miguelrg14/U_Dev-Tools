@@ -29,5 +29,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/07_FrameProfiler/Scenes/FP_FrameProfiler.unity
     guid: eacb26b4022937d4ba5a71d6a930cafc
+  - enabled: 1
+    path: Assets/08_AssetValidator/Scenes/AV_AssetValidator.unity
+    guid: e06f823ea77b7984ebb5776842ba65ac
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

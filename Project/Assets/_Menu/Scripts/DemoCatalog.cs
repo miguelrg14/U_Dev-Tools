@@ -17,13 +17,15 @@ namespace DevTools.Menu
         public const string Debugging = "Debugging";
         public const string Runtime = "Runtime";
         public const string Media = "Media";
+        public const string Authoring = "Authoring";
 
-        public static readonly string[] Categories = { Debugging, Runtime, Media };
+        public static readonly string[] Categories = { Debugging, Runtime, Authoring, Media };
 
         public static string CategoryBlurb(string category) => category switch
         {
             Debugging => "Seeing what the code is doing",
             Runtime => "Changing a running game",
+            Authoring => "Making and checking content",
             _ => "Sound, video and presentation",
         };
 
@@ -31,6 +33,7 @@ namespace DevTools.Menu
         {
             Debugging => new Color32(96, 190, 235, 255),
             Runtime => new Color32(184, 146, 236, 255),
+            Authoring => new Color32(120, 210, 150, 255),
             _ => new Color32(240, 186, 90, 255),
         };
 
@@ -100,6 +103,14 @@ namespace DevTools.Menu
                 "n². New strings for labels make the heap grow every frame, and every so often a yellow mark shows a garbage " +
                 "collection. The autosave is a red spike every 3 s: the profiler holds that frame, so its tree can be read after.",
                 "Unity's Profiler and ProfilerMarker; Tracy (Bartosz Taudul); Casey Muratori, Handmade Hero"),
+            new DemoInfo("08", "Asset Validator", "Content Rules · Fixes", Authoring,
+                "Rules that keep a project in shape: naming, texture sizes and Read/Write, audio streaming, mesh budgets, missing references, duplicates and assets nothing in the build uses. Each rule can fix what it finds. Here they run on a made-up project with known problems; in the editor the same rules scan the real one (Window > Dev Tools > Asset Validator).",
+                "AV_AssetValidator",
+                new[] { "Click an asset: its references and users, its issues and their fixes", "F: fix everything that can be fixed  ·  Z: undo  ·  N: new project", "Panel: rules on and off, problems of each kind" },
+                "Fix everything and watch what is left: missing references, odd texture sizes, heavy meshes and unused " +
+                "assets need a person. Renamed assets keep every reference, because references are by GUID; duplicates " +
+                "are merged into the original, and texture memory drops as sizes and Read/Write are fixed.",
+                "Unity's AssetPostprocessor and Project Auditor; studio naming conventions"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
