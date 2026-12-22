@@ -1,0 +1,17 @@
+{
+    "name": "DevTools.LevelBrush",
+    "rootNamespace": "DevTools.LevelBrush",
+    "references": [
+        "DevTools.Shared",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -35,5 +35,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/09_GraphEditor/Scenes/GE_GraphEditor.unity
     guid: 93887bf8d5279a145a7a8ca61665d760
+  - enabled: 1
+    path: Assets/10_LevelBrush/Scenes/LB_LevelBrush.unity
+    guid: 7e1fcd903439d114a87e7caf2d74b013
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

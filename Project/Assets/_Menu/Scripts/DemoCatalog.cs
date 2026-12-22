@@ -119,6 +119,14 @@ namespace DevTools.Menu
                 "number while numbers come in, so it can feed a Sine; wire a colour into it and the Sine stops accepting " +
                 "it. Drag a slider and the previews follow every frame.",
                 "Unity's Shader Graph; Blender's node editor; Inigo Quilez on value noise"),
+            new DemoInfo("10", "Level Brush", "Placement · Poisson Discs", Authoring,
+                "A brush for dressing levels: paint trees, rocks and bushes on a terrain, each kind with its own spacing, steepest slope and height range. Every dab throws darts and keeps those that pass the rules and stand far enough from everything else, so painting over the same spot fills the gaps and then stops. Strokes undo and redo, the ground turns red where the chosen kind may not go, and each kind is drawn as one merged mesh.",
+                "LB_LevelBrush",
+                new[] { "Left drag: paint  ·  Shift or E: erase  ·  Alt with erase: only this kind", "1, 2, 3: tree, rock, bush  ·  [ ]: brush size  ·  Ctrl+Z / Ctrl+Y: undo, redo", "Right drag: orbit  ·  middle drag: pan  ·  wheel: zoom" },
+                "Paint trees over a steep slope: none go there, and the panel counts the darts turned down for slope. " +
+                "Keep painting the same spot and the count stops growing once it is full. Raise a kind's spacing and new " +
+                "paint keeps the wider gap; the red ground follows the rules as the sliders move.",
+                "Bridson, \"Fast Poisson disk sampling\" (2007); level art scatter tools in Unity and Unreal"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

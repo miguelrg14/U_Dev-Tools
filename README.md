@@ -4,7 +4,7 @@
 [![Unity 6000.7.0f1](https://img.shields.io/badge/Unity-6000.7.0f1-black?logo=unity)](https://unity.com/releases/editor/archive)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Tools for building, debugging and presenting Unity projects, written from scratch (C#, URP): immediate-mode debug drawing, vector graphics, runtime C#, an audio visualiser, capture tools, UI widgets, an in-game profiler, an asset validator and a node graph editor. All in one project, all started from one menu.
+Tools for building, debugging and presenting Unity projects, written from scratch (C#, URP): immediate-mode debug drawing, vector graphics, runtime C#, an audio visualiser, capture tools, UI widgets, an in-game profiler, an asset validator, a node graph editor and a level placement brush. All in one project, all started from one menu.
 
 Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague's Coding Adventures. I write it again from zero with my own architecture, tests and measurements, and add something the original does not have.
 
@@ -21,6 +21,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 07 | Nested timing without allocation · frame budget · spikes | Frame profiler |
 | 08 | Content rules with fixes · reachability · GUID references | Asset validator |
 | 09 | Typed node graph · compiled evaluation · undo | Graph editor |
+| 10 | Poisson disc placement · rules per kind · undoable strokes | Level brush |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -39,6 +40,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![March 2027 with the Easter holidays marked, event dots from recurring rules, a selected range and the agenda below](docs/media/06_calendar_widget.png) | ![A town of walkers next to a graph of 300 frames split by system, with the 60 and 30 fps lines, spikes marked, and the tree of the last frame in the panel](docs/media/07_frame_profiler.png) |
 | **08 · Asset validator** | **09 · Graph editor** |
 | ![A made-up project laid out by folder with its references, assets marked by the rules they break, and the list of issues in the panel](docs/media/08_asset_validator.png) | ![A node graph making a marble texture: coordinates, noise, mix, sine, two colours and a gradient, each node with its preview, and the output in the panel](docs/media/09_graph_editor.png) |
+| **10 · Level brush** | |
+| ![A terrain dressed with trees, rocks and bushes, the slopes and heights where trees may not go tinted red, and the brush rules in the panel](docs/media/10_level_brush.png) | |
 
 ## Highlights
 
@@ -56,6 +59,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 
 - **Graph editor (09).** A node editor that makes textures, written from scratch. Ports are typed: a colour never flows into a number, and Add, Multiply and Mix give a colour only when one comes in, so a connection is checked by trying it and checking the whole graph, since one colour can reach a number two nodes on. A wire that would close a loop is refused, with the reason shown. Every change can be undone: the graph is saved as text before each edit, and a slider drag counts as one. After each change the graph is compiled for each node into a flat program of register steps, in depth-first order and without the nodes that do not feed it; it fills a 256 × 256 texture 15 to 27 times faster than walking the graph, enough to redraw every node's preview each frame while a slider moves. A test that checked the evaluation order found my own preset had a refused connection, which is where the generic nodes came from.
 
+- **Level brush (10).** A brush for dressing levels: paint trees, rocks and bushes on a terrain, each kind with its spacing, steepest slope, height range, scale and whether it leans with the ground. Each dab throws darts in the brush and keeps those that pass the rules and stand far enough from everything (Poisson disc sampling by rejection, neighbours through a spatial hash), so painting one spot again fills the gaps and then stops: 46, 55, 60… 69 bushes after 30 dabs, under the hexagonal packing limit. The panel says why the last dab's darts were turned down, and the ground turns red where the chosen kind may not go. Strokes undo and redo. The brush follows the mouse with a ray marched over the heightfield and refined by bisection; a test caught it passing through thin ridges between steps. Instancing showed nothing in the build, because no material kept the instanced shader variant, so each kind is merged into one mesh when it changes. With 1,500 things placed, a dab takes 0.7 ms.
+
 ## Tests
 
 | Assembly | What it checks |
@@ -69,6 +74,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `DevTools.FrameProfiler.Tests` | Nested sections make a tree with calls, total and self times; an unclosed section is closed and counted; the history keeps the last frames in order; percentiles and the 1 % low; a spike stands out from the frames before it and only that frame; measuring allocates nothing once warm, and sees who allocates; the real clock measures 3 ms; the town's cheap ways allocate nothing and its costly ones do; the grid pushes walkers exactly as testing every pair; both saves write the same text and the builder is over 4 times faster; paths go around walls in unit steps |
 | `DevTools.AssetValidator.Tests` | The clean project passes every rule; the validator finds exactly the seeded problems for 20 seeds; fixing all leaves only what needs a person and a second pass fixes nothing; fixes keep everything in use and break no reference; duplicates are merged into the original; names are suggested and a rename never takes another path; texture memory follows the import settings; reachability matches a fixed point; 5,000 assets are checked in under 250 ms. In the editor: this project's content has no missing references, every build scene is found, and a material's textures are its references |
 | `DevTools.GraphEditor.Tests` | Connections are refused for the same node, a loop, a wrong type or a missing port, also when a colour would reach a number through a generic node; an input takes one edge; 400 random connections never make a loop and stay well typed; the order puts each node after its inputs and leaves dead nodes out; the compiled program matches walking the graph on every node of every preset; nodes compute what they say; noise stays in range and has no jumps; saving and loading gives the same graph; 40 random edits undo and redo through the same states; the compiled preview is over 5 times faster |
+| `DevTools.LevelBrush.Tests` | The ground is read between samples and its normals lean the right way; a ray stops on the ground and never passes under it; after 300 random strokes no two things stand closer than allowed (checked against every pair); everything follows its kind's rules and stands on the ground; painting one spot fills and then stops, under the packing limit; erasing takes exactly what is inside the brush, of all kinds or one; 25 strokes undo and redo through the same states; the same strokes give the same level; the spatial hash finds what a brute force search finds; a dab is under 8 ms on a crowded level |
 
 ## How to run
 
@@ -98,6 +104,7 @@ Project/                        Unity project
     07_FrameProfiler/            Recorder (nested timing, history, percentiles, spikes, trees), a town to measure, graph and tree
     08_AssetValidator/           Rules and fixes over plain data, a made-up project with known problems, project scanner and editor window
     09_GraphEditor/             Typed graph without loops, undo, compiled programs, value noise, the node editor
+    10_LevelBrush/              Heightfield and raycast, Poisson disc placement with rules, undoable strokes, merged meshes
     _Shared/                    Code reused by every demo: skin, settings panel, charts, shape drawing, cameras, input
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
@@ -106,6 +113,7 @@ docs/media/                     Screenshots for this README
 ## References
 
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
+- Robert Bridson, "Fast Poisson Disk Sampling in Arbitrary Dimensions" (SIGGRAPH 2007): the spacing rule of demo 10.
 - Bartosz Taudul, [Tracy](https://github.com/wolfpld/tracy), and Unity's Profiler and `ProfilerMarker`: the model for the nested sections of demo 07.
 - [Inter](https://github.com/rsms/inter) by Rasmus Andersson, the font read by demo 02, under the SIL Open Font License 1.1 (`Project/Assets/02_VectorGraphics/Fonts/Inter-LICENSE.txt`).
 
