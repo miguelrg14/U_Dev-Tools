@@ -111,6 +111,14 @@ namespace DevTools.Menu
                 "assets need a person. Renamed assets keep every reference, because references are by GUID; duplicates " +
                 "are merged into the original, and texture memory drops as sizes and Read/Write are fixed.",
                 "Unity's AssetPostprocessor and Project Auditor; studio naming conventions"),
+            new DemoInfo("09", "Graph Editor", "Nodes · Compiled Graphs", Authoring,
+                "A node editor that makes textures, written from scratch: typed ports, wires that refuse loops and colours flowing into numbers, a preview on every node, undo and redo, and saving as text. After each change the graph is compiled into a flat program of steps, which fills every preview over ten times faster than walking the graph.",
+                "GE_GraphEditor",
+                new[] { "Drag from an output to an input: connect  ·  drag a wire off an input: disconnect", "Right click: add a node  ·  Del: delete  ·  Ctrl+Z / Ctrl+Y: undo, redo", "1-4: marble, rings, clouds, empty  ·  wheel: zoom  ·  middle drag: pan" },
+                "Try to wire the Output back into an early node: the loop is refused and the wire turns red. Mix gives a " +
+                "number while numbers come in, so it can feed a Sine; wire a colour into it and the Sine stops accepting " +
+                "it. Drag a slider and the previews follow every frame.",
+                "Unity's Shader Graph; Blender's node editor; Inigo Quilez on value noise"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

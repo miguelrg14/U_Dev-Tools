@@ -4,7 +4,7 @@
 [![Unity 6000.7.0f1](https://img.shields.io/badge/Unity-6000.7.0f1-black?logo=unity)](https://unity.com/releases/editor/archive)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Tools for building, debugging and presenting Unity projects, written from scratch (C#, URP): immediate-mode debug drawing, vector graphics, runtime C#, an audio visualiser, capture tools, UI widgets, an in-game profiler and an asset validator. All in one project, all started from one menu.
+Tools for building, debugging and presenting Unity projects, written from scratch (C#, URP): immediate-mode debug drawing, vector graphics, runtime C#, an audio visualiser, capture tools, UI widgets, an in-game profiler, an asset validator and a node graph editor. All in one project, all started from one menu.
 
 Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague's Coding Adventures. I write it again from zero with my own architecture, tests and measurements, and add something the original does not have.
 
@@ -20,6 +20,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 06 | UI Toolkit element · own date maths · recurring events | Calendar widget |
 | 07 | Nested timing without allocation · frame budget · spikes | Frame profiler |
 | 08 | Content rules with fixes · reachability · GUID references | Asset validator |
+| 09 | Typed node graph · compiled evaluation · undo | Graph editor |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -36,8 +37,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![The turntable scene with the record panel, and the GIF it wrote read back and playing inside the panel, its palette below](docs/media/05_capture_tools.png) | ![A looping turntable GIF: blocks bobbing with six different eases while the camera circles a small sculpture](docs/media/05_turntable.gif) |
 | **06 · Calendar widget** | **07 · Frame profiler** |
 | ![March 2027 with the Easter holidays marked, event dots from recurring rules, a selected range and the agenda below](docs/media/06_calendar_widget.png) | ![A town of walkers next to a graph of 300 frames split by system, with the 60 and 30 fps lines, spikes marked, and the tree of the last frame in the panel](docs/media/07_frame_profiler.png) |
-| **08 · Asset validator** | |
-| ![A made-up project laid out by folder with its references, assets marked by the rules they break, and the list of issues in the panel](docs/media/08_asset_validator.png) | |
+| **08 · Asset validator** | **09 · Graph editor** |
+| ![A made-up project laid out by folder with its references, assets marked by the rules they break, and the list of issues in the panel](docs/media/08_asset_validator.png) | ![A node graph making a marble texture: coordinates, noise, mix, sine, two colours and a gradient, each node with its preview, and the output in the panel](docs/media/09_graph_editor.png) |
 
 ## Highlights
 
@@ -53,6 +54,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 
 - **Asset validator (08).** Rules that keep content in shape, each able to fix what it finds: missing references, duplicates (references moved to the original, the copy deleted), naming (renamed without taking another path), powers of two, texture budgets by folder, Read/Write, audio streaming, triangle budgets, and assets no scene in the build reaches. The core works on plain data with references by GUID, filled from the AssetDatabase in the editor (Window > Dev Tools > Asset Validator) or from a made-up project in the demo. That project is generated clean, then given known problems, and the tests check the validator finds exactly those for 20 seeds, no more and no fewer. Fixing everything cuts texture memory from 190 to 86 MB and leaves only what needs a person; 5,150 assets are checked in 17 ms. Run on this repository by an editor test, it found 11 dead references in the assets the URP template created, scripts and shaders URP no longer ships, which Unity skips silently. Scenes, prefabs and materials are read as YAML for every GUID, because the AssetDatabase only lists dependencies that exist.
 
+- **Graph editor (09).** A node editor that makes textures, written from scratch. Ports are typed: a colour never flows into a number, and Add, Multiply and Mix give a colour only when one comes in, so a connection is checked by trying it and checking the whole graph, since one colour can reach a number two nodes on. A wire that would close a loop is refused, with the reason shown. Every change can be undone: the graph is saved as text before each edit, and a slider drag counts as one. After each change the graph is compiled for each node into a flat program of register steps, in depth-first order and without the nodes that do not feed it; it fills a 256 × 256 texture 15 to 27 times faster than walking the graph, enough to redraw every node's preview each frame while a slider moves. A test that checked the evaluation order found my own preset had a refused connection, which is where the generic nodes came from.
+
 ## Tests
 
 | Assembly | What it checks |
@@ -65,6 +68,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `DevTools.CalendarWidget.Tests` | Day numbers, weekdays and ISO weeks match the system calendar for eight centuries; leap years and month arithmetic; nth weekdays; Easter matches published dates and is always a Sunday from 22 March to 25 April; 400 random recurrence rules match a day-by-day check; rules described in words; range selection; month grids of six weeks; working days skip weekends and holidays |
 | `DevTools.FrameProfiler.Tests` | Nested sections make a tree with calls, total and self times; an unclosed section is closed and counted; the history keeps the last frames in order; percentiles and the 1 % low; a spike stands out from the frames before it and only that frame; measuring allocates nothing once warm, and sees who allocates; the real clock measures 3 ms; the town's cheap ways allocate nothing and its costly ones do; the grid pushes walkers exactly as testing every pair; both saves write the same text and the builder is over 4 times faster; paths go around walls in unit steps |
 | `DevTools.AssetValidator.Tests` | The clean project passes every rule; the validator finds exactly the seeded problems for 20 seeds; fixing all leaves only what needs a person and a second pass fixes nothing; fixes keep everything in use and break no reference; duplicates are merged into the original; names are suggested and a rename never takes another path; texture memory follows the import settings; reachability matches a fixed point; 5,000 assets are checked in under 250 ms. In the editor: this project's content has no missing references, every build scene is found, and a material's textures are its references |
+| `DevTools.GraphEditor.Tests` | Connections are refused for the same node, a loop, a wrong type or a missing port, also when a colour would reach a number through a generic node; an input takes one edge; 400 random connections never make a loop and stay well typed; the order puts each node after its inputs and leaves dead nodes out; the compiled program matches walking the graph on every node of every preset; nodes compute what they say; noise stays in range and has no jumps; saving and loading gives the same graph; 40 random edits undo and redo through the same states; the compiled preview is over 5 times faster |
 
 ## How to run
 
@@ -93,6 +97,7 @@ Project/                        Unity project
     06_CalendarWidget/          Date maths, recurrence rules, range selection, UI Toolkit calendar, editor window
     07_FrameProfiler/            Recorder (nested timing, history, percentiles, spikes, trees), a town to measure, graph and tree
     08_AssetValidator/           Rules and fixes over plain data, a made-up project with known problems, project scanner and editor window
+    09_GraphEditor/             Typed graph without loops, undo, compiled programs, value noise, the node editor
     _Shared/                    Code reused by every demo: skin, settings panel, charts, shape drawing, cameras, input
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
