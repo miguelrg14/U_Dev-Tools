@@ -134,6 +134,14 @@ namespace DevTools.Menu
                 "Watch the bars under the picture while fire spreads: each is a chunk of memory, and blue ones turn into orange and purple as sparks change archetype. " +
                 "Only the last of each colour is ever part empty. Then press Move in four ways: the same sum over the same number of things, kept as objects or as components.",
                 "Unity Entities, Bevy and flecs; Mike Acton, \"Data-Oriented Design and C++\" (CppCon 2014)"),
+            new DemoInfo("12", "Timeline", "Cutscenes · Clips · Curves", Authoring,
+                "An editor for cutscenes, written from scratch, with a short film already in it. Shots that mix when they overlap, titles, fades, signals and curves; clips that are moved, trimmed, cut and catch each other's edges. The picture depends only on the time, so jumping to a moment and playing up to it give the same.",
+                "TL_Timeline",
+                new[] { "Space: play  ·  drag on the seconds: go there  ·  arrows: one frame", "Drag a clip or its edges  ·  S: cut  ·  Del: delete  ·  K: new here  ·  double click a curve: key", "V: from outside, to place the cameras  ·  Ctrl+Z / Ctrl+Y  ·  wheel: zoom in time" },
+                "Drag The lamp over The keeper: where they overlap, one camera glides into the other. Cut a shot in two and " +
+                "nothing changes until you touch one half. Open Boat and move a key: the curve never goes past its keys. " +
+                "From outside, choose a shot and make it start and end at your own view.",
+                "Unity Timeline and Cinemachine; Fritsch & Carlson, \"Monotone Piecewise Cubic Interpolation\" (1980)"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
