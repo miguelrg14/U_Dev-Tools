@@ -26,5 +26,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/06_CalendarWidget/Scenes/CW_CalendarWidget.unity
     guid: ecabc8686b3b813468f321559c249438
+  - enabled: 1
+    path: Assets/07_FrameProfiler/Scenes/FP_FrameProfiler.unity
+    guid: eacb26b4022937d4ba5a71d6a930cafc
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

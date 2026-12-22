@@ -4,7 +4,7 @@
 [![Unity 6000.7.0f1](https://img.shields.io/badge/Unity-6000.7.0f1-black?logo=unity)](https://unity.com/releases/editor/archive)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Tools for building, debugging and presenting Unity projects, written from scratch (C#, URP): immediate-mode debug drawing, vector graphics, runtime C#, an audio visualiser, capture tools and UI widgets. All in one project, all started from one menu.
+Tools for building, debugging and presenting Unity projects, written from scratch (C#, URP): immediate-mode debug drawing, vector graphics, runtime C#, an audio visualiser, capture tools, UI widgets and an in-game profiler. All in one project, all started from one menu.
 
 Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague's Coding Adventures. I write it again from zero with my own architecture, tests and measurements, and add something the original does not have.
 
@@ -18,6 +18,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 04 | Own FFT · spectrum · onset and tempo detection | Audio visualiser |
 | 05 | Frame-locked capture · own GIF encoder · easing and keyframed orbits | Capture tools |
 | 06 | UI Toolkit element · own date maths · recurring events | Calendar widget |
+| 07 | Nested timing without allocation · frame budget · spikes | Frame profiler |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -32,8 +33,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A swirl of particles from a script typed in the panel, with the console and the live variables beside it](docs/media/03_runtime_csharp.png) | ![A spectrogram of a drum loop, the spectrum as bars with the kick band in orange, and the kick-band flux with a dot on every detected beat](docs/media/04_audio_visualiser.png) |
 | **05 · Capture tools** | **05 · The GIF it wrote** |
 | ![The turntable scene with the record panel, and the GIF it wrote read back and playing inside the panel, its palette below](docs/media/05_capture_tools.png) | ![A looping turntable GIF: blocks bobbing with six different eases while the camera circles a small sculpture](docs/media/05_turntable.gif) |
-| **06 · Calendar widget** | |
-| ![March 2027 with the Easter holidays marked, event dots from recurring rules, a selected range and the agenda below](docs/media/06_calendar_widget.png) | |
+| **06 · Calendar widget** | **07 · Frame profiler** |
+| ![March 2027 with the Easter holidays marked, event dots from recurring rules, a selected range and the agenda below](docs/media/06_calendar_widget.png) | ![A town of walkers next to a graph of 300 frames split by system, with the 60 and 30 fps lines, spikes marked, and the tree of the last frame in the panel](docs/media/07_frame_profiler.png) |
 
 ## Highlights
 
@@ -45,6 +46,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Calendar widget (06).** A month calendar built as a UI Toolkit `VisualElement`, so the same widget runs in game UI and in an editor window. The date maths is written from scratch: days counted from 1970 through 400-year eras, checked against `System.DateTime` for 292,560 days (1600–2400), with ISO week numbers and Easter by the computus. Events repeat by iCalendar-style rules (interval, weekdays, nth or last weekday of the month, count, end date, cancelled days); 400 random rules match a day-by-day check. Range selection works by click, shift-click and keyboard; names and the first day of the week follow the culture. The widget brings its own font asset with its atlas filled up front: with the shared default font, glyphs added later by other UI made some captures lose letters.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `DevTools.Shared`, and keeps its logic under `Scripts/Core` so the EditMode tests run it without a scene.
 
+- **Frame profiler (07).** An in-game profiler written from scratch, so it also works in a WebGL build. Named, nested sections are timed with `Stopwatch` timestamps into reused arrays, so measuring allocates nothing (10,000 sections, 0 bytes). Each frame becomes a bar split by system against the 60 and 30 fps lines; percentiles, the 1 % low and spikes (over twice the median of the frames before) are computed from a ring of 300 frames, and a spike is held so its tree can be read later: calls, total and self time, and memory. Mono's per-thread allocation counter always reads 0, so allocation is measured as heap growth. A town of walkers gives it something to measure, each system with a cheap and a costly way. Its tests found a real bug: the grid counting sort put each walker into the next cell's slot, and only comparing it against every pair showed it. Saving 1,500 walkers by adding strings takes 886 ms against 15 ms with one reused builder.
+
 ## Tests
 
 | Assembly | What it checks |
@@ -55,6 +58,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `DevTools.AudioVisualiser.Tests` | The FFT matches the definition and keeps the signal's energy (Parseval); a sine reads its amplitude in its bin with or without the window, and the window cuts leakage over a hundredfold; the FFT is over 50 times faster than the definition; at three tempos the detector finds over 90 % of the kicks, adds under 10 % extra beats, lands within 8 ms on average and gets the tempo within 0.5 BPM; silence and a steady tone give no beats; the same seed gives the same track |
 | `DevTools.CaptureTools.Tests` | LZW round-trips 2-, 4- and 8-bit data through many dictionary resets and packs runs tenfold; a five-colour animation comes back pixel for pixel with its delays and loop count; palette error falls from 8 to 256 colours; dithering keeps local averages three times closer; eases start and end in place, in-out ones are symmetric, out-back overshoots by 10 %; the orbit passes through its keys with continuous speed and loops a full turn on; downsampling averages blocks and flips rows; 30 frames of 400×250 encode in under 3 s |
 | `DevTools.CalendarWidget.Tests` | Day numbers, weekdays and ISO weeks match the system calendar for eight centuries; leap years and month arithmetic; nth weekdays; Easter matches published dates and is always a Sunday from 22 March to 25 April; 400 random recurrence rules match a day-by-day check; rules described in words; range selection; month grids of six weeks; working days skip weekends and holidays |
+| `DevTools.FrameProfiler.Tests` | Nested sections make a tree with calls, total and self times; an unclosed section is closed and counted; the history keeps the last frames in order; percentiles and the 1 % low; a spike stands out from the frames before it and only that frame; measuring allocates nothing once warm, and sees who allocates; the real clock measures 3 ms; the town's cheap ways allocate nothing and its costly ones do; the grid pushes walkers exactly as testing every pair; both saves write the same text and the builder is over 4 times faster; paths go around walls in unit steps |
 
 ## How to run
 
@@ -81,6 +85,7 @@ Project/                        Unity project
     04_AudioVisualiser/         FFT, synthesised track, spectrum, spectrogram, beat and tempo detection
     05_CaptureTools/            GIF encoder and decoder, palette, dithering, easing, keyframed orbit, recorder
     06_CalendarWidget/          Date maths, recurrence rules, range selection, UI Toolkit calendar, editor window
+    07_FrameProfiler/            Recorder (nested timing, history, percentiles, spikes, trees), a town to measure, graph and tree
     _Shared/                    Code reused by every demo: skin, settings panel, charts, shape drawing, cameras, input
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
@@ -89,6 +94,7 @@ docs/media/                     Screenshots for this README
 ## References
 
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
+- Bartosz Taudul, [Tracy](https://github.com/wolfpld/tracy), and Unity's Profiler and `ProfilerMarker`: the model for the nested sections of demo 07.
 - [Inter](https://github.com/rsms/inter) by Rasmus Andersson, the font read by demo 02, under the SIL Open Font License 1.1 (`Project/Assets/02_VectorGraphics/Fonts/Inter-LICENSE.txt`).
 
 All code and assets except the Inter font: Miguel Rodríguez Gallego, [MIT License](LICENSE).

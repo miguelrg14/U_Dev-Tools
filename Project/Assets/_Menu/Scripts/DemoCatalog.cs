@@ -92,6 +92,14 @@ namespace DevTools.Menu
                 "skips short months, the board meets on the last Thursday, the leap-day birthday only shows in leap " +
                 "years, and Easter moves the holidays every year. Working days leave out weekends and holidays.",
                 "Sebastian Lague, \"Calendar\""),
+            new DemoInfo("07", "Frame Profiler", "Instrumentation · Frame Budget", Debugging,
+                "An in-game profiler written from scratch, measuring a small town of walkers. Named, nested sections are timed every frame without allocating; each frame is a bar split by system against the 60 and 30 fps budgets, spikes are caught and held, and the tree of a frame shows calls, total and self time, and memory allocated. Each system has a cheap way and a costly one to switch between.",
+                "FP_FrameProfiler",
+                new[] { "1: neighbours by grid / every pair  ·  2: labels pooled / new strings  ·  3: autosave  ·  4: save by builder / by adding strings", "Space: hold the graph  ·  panel: walkers, paths per frame, last frame or spike tree" },
+                "Switch off the grid with 2,000 walkers and the blue steering bar climbs past the budget: testing every pair is " +
+                "n². New strings for labels make the heap grow every frame, and every so often a yellow mark shows a garbage " +
+                "collection. The autosave is a red spike every 3 s: the profiler holds that frame, so its tree can be read after.",
+                "Unity's Profiler and ProfilerMarker; Tracy (Bartosz Taudul); Casey Muratori, Handmade Hero"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
