@@ -82,7 +82,7 @@ namespace DevTools.GameConsole
             {
                 cam.orthographic = false; cam.fieldOfView = 45f; cam.nearClipPlane = 0.2f; cam.farClipPlane = 500f; cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Color.black;
                 if (!cam.TryGetComponent(out orbit)) orbit = cam.gameObject.AddComponent<OrbitCamera>();
-                orbit.MinDistance = 4f; orbit.MaxDistance = 60f; orbit.Target = new Vector3(0f, 2f, 0f); orbit.Distance = 21f; orbit.Yaw = -24f; orbit.Pitch = 17f;
+                orbit.MinDistance = 4f; orbit.MaxDistance = 60f; orbit.Target = new Vector3(0f, 2f, 0f); orbit.Distance = 21f; orbit.Yaw = -24f; orbit.Pitch = 17f; Place();
             }
             Application.logMessageReceived += Heard;
             log.Write("Click here or press Enter to write. Tab completes, the arrows choose, and help tells what there is.");
@@ -112,7 +112,10 @@ namespace DevTools.GameConsole
         }
 
         [Command("camera", "Turns the camera and moves it away")]
-        void Look(float yaw, float pitch = 17f, float distance = 21f) { orbit.Yaw = yaw; orbit.Pitch = Mathf.Clamp(pitch, -5f, 89f); orbit.Distance = Mathf.Clamp(distance, orbit.MinDistance, orbit.MaxDistance); }
+        void Look(float yaw, float pitch = 17f, float distance = 21f) { orbit.Yaw = yaw; orbit.Pitch = Mathf.Clamp(pitch, -5f, 89f); orbit.Distance = Mathf.Clamp(distance, orbit.MinDistance, orbit.MaxDistance); Place(); }
+
+        /// <summary> At once, also while the mouse is over a panel and the orbit is off </summary>
+        void Place() { var turn = Quaternion.Euler(orbit.Pitch, orbit.Yaw, 0f); cam.transform.SetPositionAndRotation(orbit.Target - turn * Vector3.forward * orbit.Distance, turn); }
 
         [Command("copy", "Puts what config writes in the clipboard")]
         string Copy() { GUIUtility.systemCopyBuffer = registry.Keep(); return "copied"; }
@@ -201,7 +204,7 @@ namespace DevTools.GameConsole
             var mouse = LabInput.MousePosition;
             bool free = !LabInput.MouseOverPanel && !Area.Contains(new Vector2(mouse.x, Screen.height - mouse.y)) && mouse.x > PanelGUI.LeftInset;
             orbit.enabled = !still && (free || LabInput.RightHeld);
-            if (still) { var turn = Quaternion.Euler(orbit.Pitch, orbit.Yaw, 0f); cam.transform.SetPositionAndRotation(orbit.Target - turn * Vector3.forward * orbit.Distance, turn); }
+            if (still) Place();
             cam.ResetProjectionMatrix();
             var m = cam.projectionMatrix;
             m.m02 -= (PanelGUI.LeftInset - PanelGUI.ScreenWidth) / Screen.width;
