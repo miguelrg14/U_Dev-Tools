@@ -5,8 +5,8 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 ## Método de trabajo
 
 1. Ver el vídeo o leer el artículo de referencia.
-2. Leer el código original **solo como referencia** (los repos de Sebastian Lague están migrados en
-   `Sebastian-Lague_Studies/My project/Assets/SebastianLague/Rxx_*`).
+2. Leer el código original **solo como referencia** (los repos de Sebastian Lague están en
+   <https://github.com/SebLague>).
 3. Cerrar el original y escribir la demo desde cero en este repo: núcleo en C# puro (`Scripts/Core`), un
    MonoBehaviour con `[DemoScene("Nombre")]` y tests EditMode que **midan** algo.
 4. Añadir algo que el original no tenga y contarlo en el README.
@@ -29,6 +29,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 11 | Entity component system | Unity Entities; flecs; Acton (2014) | Escrito desde cero, mismo resultado con uno o varios núcleos, memoria a la vista, carrera contra objetos |
 | 12 | Timeline | Unity Timeline y Cinemachine; Fritsch y Carlson (1980) | Escrito desde cero, la imagen depende solo del tiempo, cortes que no cambian nada, deshacer como texto |
 | 13 | Consola de juego | Consola de Quake y sus variables; Damerau (1964) | Escrita desde cero, tipos leídos del código, errores señalados antes de Enter, guiones repartidos entre fotogramas |
+| 14 | Depurador que rebobina | Repeticiones de Quake y StarCraft; `rr`; Rewind Debugger de Unreal | Escrito desde cero: graba solo los cambios, sabe quién escribió cada campo, responde preguntas sobre toda la grabación y encuentra el primer tic en que dos ejecuciones se separan |
 
 ## Demos
 
@@ -45,3 +46,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [11 · Entity component system](11_Ecs.md)
 - [12 · Timeline](12_Timeline.md)
 - [13 · Consola de juego](13_GameConsole.md)
+- [14 · Rewind](14_Rewind.md)

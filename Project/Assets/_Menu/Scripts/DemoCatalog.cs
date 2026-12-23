@@ -149,6 +149,13 @@ namespace DevTools.Menu
                 "Write sp and Tab, then d and Tab. Write a wrong word and see it underlined, with what you may have meant. " +
                 "Bind a key: bind g { explode (where last) }, press Esc and then G. Run half a million commands: the game does not stop, because each frame runs only some.",
                 "Quake's console and its variables; Damerau, \"A Technique for Computer Detection and Correction of Spelling Errors\" (1964)"),
+            new DemoInfo("14", "Rewind", "Recording · Time Travel Debugging", Debugging,
+                "A debugger that records a game and goes back in it. Every field of every object is kept each tick in little memory; drag to any moment, ask when something happened and who did it, take the controls from there, and check that a second run repeats the first. The game is a small market with three bugs planted in it.",
+                "RW_Rewind",
+                new[] { "Space: play or pause  ·  J, K, L: back, stop, on  ·  arrows: one tick, with Shift a second  ·  M: speed", "Drag the timeline  ·  wheel: zoom  ·  right drag: slide  ·  F: all of it", "Click: choose  ·  N, P: next and previous match  ·  T: trails", "B: branch  ·  then W A S D: steer the chosen one  ·  right click: send a guard" },
+                "Press 1 The wall, then step with the arrows: somebody is inside a hedge or the stone wall for one tick, and the field says which part of the game put them there. " +
+                "Fix it and ask again. Plant outside dice and check: the first field that parts is found by halving. Branch, send a guard elsewhere and compare with the ghost.",
+                "The replays of Quake and StarCraft; time travel debugging in rr; recorders such as Unreal's Rewind Debugger"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
