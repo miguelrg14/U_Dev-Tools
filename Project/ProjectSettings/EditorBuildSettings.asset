@@ -44,5 +44,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/12_Timeline/Scenes/TL_Timeline.unity
     guid: 498a9388e53d1ef4386fb8f8b96a5ead
+  - enabled: 1
+    path: Assets/13_GameConsole/Scenes/GC_GameConsole.unity
+    guid: 16ae95865fe91094188a8d66cebaa0fd
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

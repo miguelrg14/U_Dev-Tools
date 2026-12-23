@@ -24,6 +24,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 10 | Poisson disc placement · rules per kind · undoable strokes | Level brush |
 | 11 | Archetypes · chunks · deferred changes across cores | Entity component system |
 | 12 | Cutscenes · clips · curves | Timeline |
+| 13 | Commands · completion · scripts | Game console |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -48,6 +49,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A hundred thousand sparks with two rings of fire spreading, and a bar for each chunk of memory in the colour of its archetype](docs/media/11_ecs.png) | ![The same with a million sparks and 1,628 chunks; the panel shows 78 ms with shuffled objects against 1.7 ms with components on every core](docs/media/11_ecs_million.png) |
 | **12 · Timeline** | **12 · The same film, twenty seconds later** |
 | ![A lighthouse on an island at sunset with a subtitle, and below it the tracks of the film: shots, titles, fades, signals and curves](docs/media/12_timeline.png) | ![The island at night with the lamp lit, its beam turning and the boat arriving at the pier, a ring leaving its bell](docs/media/12_timeline_night.png) |
+| **13 · Game console: what can come next** | **13 · A mistake, before pressing Enter** |
+| ![A spiral of coloured dominoes falling round three ducks, and the console below offering duck and domino for the kind of thing to spawn](docs/media/13_game_console.png) | ![A tower of crates blown apart, and the console underlining the word spwan and asking if spawn was meant](docs/media/13_game_console_mistake.png) |
 
 ## Highlights
 
@@ -68,6 +71,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Level brush (10).** A brush for dressing levels: paint trees, rocks and bushes on a terrain, each kind with its spacing, steepest slope, height range, scale and whether it leans with the ground. Each dab throws darts in the brush and keeps those that pass the rules and stand far enough from everything (Poisson disc sampling by rejection, neighbours through a spatial hash), so painting one spot again fills the gaps and then stops: 46, 55, 60… 69 bushes after 30 dabs, under the hexagonal packing limit. The panel says why the last dab's darts were turned down, and the ground turns red where the chosen kind may not go. Strokes undo and redo. The brush follows the mouse with a ray marched over the heightfield and refined by bisection; a test caught it passing through thin ridges between steps. Instancing showed nothing in the build, because no material kept the instanced shader variant, so each kind is merged into one mesh when it changes. With 1,500 things placed, a dab takes 0.7 ms.
 - **Entity component system (11).** Written from scratch. An entity is a number; its components live in 16 KB chunks, one array for each kind, grouped by exactly which kinds they have. Gaining or losing one moves the entity to another archetype, and the last one there fills the hole, so there are never gaps. A query is settled once for each archetype, never for each entity, and its chunks go to every core with nothing to lock. Changes made meanwhile are written down for each chunk and played in order, so one core and twelve give the same result, bit for bit. Moving a million things takes 78 ms as shuffled objects, 9.2 ms as components and 1.7 ms on every core. Changing archetype is not free: about 14,000 changes cost 11 ms in one frame, and the page says when not to. Sparks that set fire to each other show it, with the memory drawn under them.
 - **Timeline (12).** An editor for cutscenes with a half-minute film already in it. The film is data, and the picture is a function of the time alone: nothing is remembered between frames, so jumping to a moment and playing up to it give the same. Shots that overlap mix, shots that touch cut, and no more than two can ever play at once. Curves go through their keys and never beyond them (Fritsch and Carlson). Cutting a clip in two leaves the film as it was, because each half keeps which part of the movement it plays. Signals fire once however long the frame is, going round the end included. Clips move, trim, catch each other's edges and close the gap they leave; undo keeps whole films as text, the same text that can be copied out and pasted back. From outside, each shot is drawn in the scene and can be made to start or end at your own view.
+- **Game console (13).** Mark a method with `[Command]` or a field with `[Variable]` and it can be typed; arguments are read by their types, may be left out, and every enum is known already. Names are found by a few of their letters, wherever they are. The line is checked while it is written, without running it: the wrong letters are underlined and the nearest right word is offered. Lines are small scripts: `repeat 5 { spawn duck 1 (random -4 4),0,$i; wait 0.2 }` waits, repeats and uses what other commands give back. A frame runs at most 500 commands, so no script can hang the game. Clicking a thing writes its name, and the sliders of the panel come from the same marks.
 
 ## Tests
 
@@ -85,6 +89,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `DevTools.LevelBrush.Tests` | The ground is read between samples and its normals lean the right way; a ray stops on the ground and never passes under it; after 300 random strokes no two things stand closer than allowed (checked against every pair); everything follows its kind's rules and stands on the ground; painting one spot fills and then stops, under the packing limit; erasing takes exactly what is inside the brush, of all kinds or one; 25 strokes undo and redo through the same states; the same strokes give the same level; the spatial hash finds what a brute force search finds; a dab is under 30 ms on a crowded level |
 | `DevTools.Ecs.Tests` | 60,000 random changes agree with a model made of dictionaries, with every chunk full but the last; a dead entity is not mistaken for its heir; queries know archetypes that came later; moving entities while walking them is refused and commands do it after; one core and all give the same sparks, bit for bit; the number of sparks holds; objects and components end in the same place; a step allocates nothing for each spark |
 | `DevTools.Timeline.Tests` | 300 random curves go through their keys and never beyond; the camera never jumps inside a mix and does at a cut; cutting clips changes nothing on screen; 10,000 random edits leave no wrong overlap; undoing everything gives back the first film and redoing the last; nothing is lost as text; each signal fires once with frames from 4 to 900 ms |
+| `DevTools.GameConsole.Tests` | mistakes point at the same letters before and while running; 20,000 random lines never break the reader, the check or the suggestions; the letter search scores the same as trying every way (5,000 pairs); whatever is offered is right when accepted; `config` written by one game leaves another the same; waits add up with frames from 4 to 300 ms; long scripts are shared among frames |
 
 ## How to run
 
@@ -117,6 +122,7 @@ Project/                        Unity project
     10_LevelBrush/              Heightfield and raycast, Poisson disc placement with rules, undoable strokes, merged meshes
     11_Ecs/                     Archetypes, chunks, queries, deferred commands, a race against plain objects
     12_Timeline/                Film as data, monotone curves, clip editing, undo, text format, a lighthouse to film
+    13_GameConsole/             Words, kinds, registry by attributes, runner over frames, suggestions, log, a yard to rule
     _Shared/                    Code reused by every demo: skin, settings panel, charts, shape drawing, cameras, input
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
@@ -127,6 +133,7 @@ docs/media/                     Screenshots for this README
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
 - Robert Bridson, "Fast Poisson Disk Sampling in Arbitrary Dimensions" (SIGGRAPH 2007): the spacing rule of demo 10.
 - F. N. Fritsch and R. E. Carlson, "Monotone Piecewise Cubic Interpolation" (SIAM J. Numer. Anal., 1980): the curves of demo 12.
+- F. J. Damerau, "A Technique for Computer Detection and Correction of Spelling Errors" (CACM, 1964): the nearest word in demo 13.
 - Bartosz Taudul, [Tracy](https://github.com/wolfpld/tracy), and Unity's Profiler and `ProfilerMarker`: the model for the nested sections of demo 07.
 - [Inter](https://github.com/rsms/inter) by Rasmus Andersson, the font read by demo 02, under the SIL Open Font License 1.1 (`Project/Assets/02_VectorGraphics/Fonts/Inter-LICENSE.txt`).
 

@@ -142,6 +142,13 @@ namespace DevTools.Menu
                 "nothing changes until you touch one half. Open Boat and move a key: the curve never goes past its keys. " +
                 "From outside, choose a shot and make it start and end at your own view.",
                 "Unity Timeline and Cinemachine; Fritsch & Carlson, \"Monotone Piecewise Cubic Interpolation\" (1980)"),
+            new DemoInfo("13", "Game Console", "Commands · Completion · Scripts", Debugging,
+                "A console for games, written from scratch. Mark a method or a field and it can be typed, with its arguments read by their types. It offers what can come next, points at mistakes before you press Enter, and runs small scripts that wait, repeat and use what other commands give back.",
+                "GC_GameConsole",
+                new[] { "Enter or click: write  ·  Esc: leave the line", "Tab: complete  ·  up and down: choose, or lines from before", "Click a thing: put its name in the line", "Right drag: orbit  ·  wheel: zoom" },
+                "Write sp and Tab, then d and Tab. Write a wrong word and see it underlined, with what you may have meant. " +
+                "Bind a key: bind g { explode (where last) }, press Esc and then G. Run half a million commands: the game does not stop, because each frame runs only some.",
+                "Quake's console and its variables; Damerau, \"A Technique for Computer Detection and Correction of Spelling Errors\" (1964)"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
