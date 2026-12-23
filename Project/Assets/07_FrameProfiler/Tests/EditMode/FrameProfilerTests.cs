@@ -128,21 +128,30 @@ namespace DevTools.FrameProfiler.Tests
         [Test]
         public void ItSeesWhoAllocates()
         {
-            var r = new Recorder();
-            List<string> keep = null;
-            using (r.Measure("Clean"))
+            // A collection in the middle shrinks the heap and hides what was allocated, so that round is measured again
+            for (int round = 0; round < 10; round++)
             {
-                int sum = 0;
-                for (int i = 0; i < 1000; i++) sum += i;
+                System.GC.Collect();
+                int collections = System.GC.CollectionCount(0);
+                var r = new Recorder();
+                List<string> keep = null;
+                using (r.Measure("Clean"))
+                {
+                    int sum = 0;
+                    for (int i = 0; i < 1000; i++) sum += i;
+                }
+                using (r.Measure("Dirty")) keep = Enumerable.Range(0, 5000).Select(i => "item " + i).ToList();
+                r.EndFrame(16f);
+                if (System.GC.CollectionCount(0) != collections) continue;
+                var tree = r.Tree(r.Last, r.LastCount);
+                long clean = tree.First(n => r.Names[n.Marker] == "Clean").Allocated, dirty = tree.First(n => r.Names[n.Marker] == "Dirty").Allocated;
+                Assert.Greater(dirty, 20_000);
+                // The heap is shared, so another thread may add a little to the clean section, never as much
+                Assert.Less(clean, dirty / 10);
+                Assert.AreEqual(5000, keep.Count);
+                return;
             }
-            using (r.Measure("Dirty")) keep = Enumerable.Range(0, 5000).Select(i => "item " + i).ToList();
-            r.EndFrame(16f);
-            var tree = r.Tree(r.Last, r.LastCount);
-            long clean = tree.First(n => r.Names[n.Marker] == "Clean").Allocated, dirty = tree.First(n => r.Names[n.Marker] == "Dirty").Allocated;
-            Assert.Greater(dirty, 20_000);
-            // The heap is shared, so another thread may add a little to the clean section, never as much
-            Assert.Less(clean, dirty / 10);
-            Assert.AreEqual(5000, keep.Count);
+            Assert.Fail("a collection in every one of the ten rounds");
         }
 
         [Test]
